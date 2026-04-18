@@ -1,6 +1,4 @@
-// Challenges:
-// * Implement reverse() method
-// * Implement Class Syntax
+// Challenge: Implement reverse() method
 
 function Node(value = null, nextNode = null) {
   return {value, nextNode};

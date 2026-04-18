@@ -1,5 +1,4 @@
-// import LinkedList from './LinkedListFactory';
-import LinkedList from './LinkedListClass';
+import LinkedList from './LinkedListFactory';
 
 describe('empty list tests', () => {
   let list = LinkedList();
