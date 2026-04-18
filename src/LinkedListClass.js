@@ -1,3 +1,7 @@
+// Challenges:
+// * Implement reverse() method
+// * Implement Class Syntax
+
 function Node(value = null, nextNode = null) {
   return {value, nextNode};
 }
@@ -8,13 +12,11 @@ function LinkedList() {
   let length = 0;
 
   let append = (value) => {
-    tail = Node(value);
     if (!head) {
-      head = tail;
+      head = tail = Node(value);
     } else {
-      let temp = head;
-      while(temp.nextNode != null) temp = temp.nextNode;
-      temp.nextNode = tail;
+      tail.nextNode = Node(value);
+      tail = tail.nextNode;
     }
     length++;
   }
@@ -85,6 +87,8 @@ function LinkedList() {
   }
 
   let insertAt = (index, ...values) => {
+    if (index < 0 || index > length) 
+      throw new RangeError("Please enter index within range of the list"); 
     if (index == 0) {
       values.reverse().forEach(value => prepend(value));
       return;
@@ -105,6 +109,8 @@ function LinkedList() {
   }
 
   let remove = (index) => {
+    if (index < 0 || index > length) 
+      throw new RangeError("Please enter index within range of the list"); 
     if (index == 0) {
       pop();
       return;

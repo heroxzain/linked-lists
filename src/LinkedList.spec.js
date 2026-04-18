@@ -1,4 +1,5 @@
-import LinkedList from './LinkedList';
+// import LinkedList from './LinkedListFactory';
+import LinkedList from './LinkedListClass';
 
 describe('empty list tests', () => {
   let list = LinkedList();
@@ -26,8 +27,13 @@ describe('empty list tests', () => {
     expect(list.toString()).toBe("null");
   });
 
-  // removing elements when there is no value
-  // add renge error exception in both methods in extra credits
+  test('range check on insertAt()', () => {
+    expect(() => list.insertAt(100, 11)).toThrow("Please enter index within range of the list");
+  });
+  
+  test('range check on remove()', () => {
+    expect(() => list.remove(100)).toThrow("Please enter index within range of the list");
+  });
 });
 
 
